@@ -1,0 +1,20 @@
+# The original upload; the site files are already unzipped here
+*.zip
+
+# Paid downloads are delivered by checkout, never stored in this public repo
+*.pdf
+downloads/
+
+# Secrets and local settings (never commit these)
+.env
+.env.*
+.dev.vars
+.wrangler/
+
+# Tools and system files
+node_modules/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp

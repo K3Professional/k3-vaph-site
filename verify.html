@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a K3 Certificate | K3 Philippines</title>
+<meta name="claude:search" content="Certificate check page for K3 Philippines VA Academy. A business or client types a K3 certificate ID and sees the graduate's name, program, date and status. Green and gold K3 styling with a single search box. Also called a credential verification page.">
+<meta name="description" content="Check that a K3 VA Academy certificate is real. Enter the certificate ID to see the graduate's name, program and date.">
+<meta name="theme-color" content="#1b4b3d">
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ph.css">
+<style>
+.verify-box{max-width:620px;margin:0 auto}
+.verify-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.verify-form input{flex:1 1 260px;min-height:50px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;font:inherit;font-size:16px;text-transform:uppercase}
+.result{margin-top:24px;display:none}
+.result.show{display:block}
+.result.ok{border-color:#2e7d4f;border-width:2px}
+.result.bad{border-color:#b3261e;border-width:2px}
+.result dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
+.result dt{color:var(--muted);font-weight:600}
+.result dd{margin:0}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html"><img src="images/k3-logo-256.webp" alt="K3 Professional Services Logo" width="48" height="48"></a>
+    <nav class="nav" aria-label="Main" style="display:flex">
+      <a href="index.html#academy">VA Academy</a>
+      <a class="btn btn-gold btn-sm" href="index.html">Back to K3 Philippines</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero page-hero">
+  <div class="container center">
+    <span class="pill">Certificate Check</span>
+    <h1>Check a <em>K3 Certificate</em></h1>
+    <p class="lead">Hiring a K3-certified VA? Enter the certificate ID printed at the bottom of their certificate to confirm it's real.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container verify-box">
+    <form class="verify-form" id="verify-form">
+      <label for="cert-id" class="sr-only" style="position:absolute;left:-9999px">Certificate ID</label>
+      <input id="cert-id" placeholder="e.g. K3-VA-2027-0001" autocomplete="off" required>
+      <button class="btn btn-green" type="submit">Check certificate</button>
+    </form>
+    <div class="card result" id="result" aria-live="polite"></div>
+    <p class="small" style="margin-top:24px">K3 certificates show completion of K3 Professional Services training and assessments. They are not government (TESDA) credentials. Questions? Email <a href="mailto:kgray@k3professionalservices.com">kgray@k3professionalservices.com</a>.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>&copy; 2026 K3 Professional Services, LLC. Minority women-owned.</span>
+      <span><a href="index.html">K3 Philippines</a><a href="https://www.k3professionalservices.com">K3 Professional Services (US)</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const form = document.getElementById('verify-form');
+  const input = document.getElementById('cert-id');
+  const box = document.getElementById('result');
+  let registry = null;
+
+  async function load() {
+    if (registry) return registry;
+    const res = await fetch('data/certificates.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('not available');
+    registry = await res.json();
+    return registry;
+  }
+  function show(kind, rows, message) {
+    box.className = 'card result show ' + kind;
+    box.replaceChildren();
+    const h = document.createElement('h3');
+    h.textContent = message;
+    box.append(h);
+    if (rows) {
+      const dl = document.createElement('dl');
+      rows.forEach(([k, v]) => {
+        const dt = document.createElement('dt'); dt.textContent = k;
+        const dd = document.createElement('dd'); dd.textContent = v;
+        dl.append(dt, dd);
+      });
+      box.append(dl);
+    }
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const id = input.value.trim().toUpperCase();
+    if (!id) return;
+    try {
+      const data = await load();
+      const c = data[id];
+      if (c) {
+        show(c.status === 'Valid' ? 'ok' : 'bad', [['Certificate ID', id], ['Name', c.name], ['Program', c.program], ['Issued', c.date], ['Status', c.status]],
+          c.status === 'Valid' ? '✓ This is a valid K3 certificate' : 'This certificate is not currently valid');
+      } else {
+        show('bad', null, 'No certificate found with that ID. Check the ID and try again, or email us.');
+      }
+    } catch {
+      show('bad', null, 'The certificate list could not load. Please try again later or email us.');
+    }
+  });
+  const fromLink = new URLSearchParams(location.search).get('id') || location.hash.slice(1);
+  if (fromLink) { input.value = fromLink; form.requestSubmit(); }
+}
+</script>
+</body>
+</html>

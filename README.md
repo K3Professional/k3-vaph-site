@@ -1,0 +1,93 @@
+# K3 Philippines website
+
+The public website for **K3 Philippines**, K3 Professional Services' virtual assistant program for Filipinos: the K3 VA Academy, specialty certificates, career services and digital downloads, priced in pesos.
+
+- **Live address:** https://vaph.k3professionalservices.com (once Phase 2 is done)
+- **Built with:** plain HTML and CSS, plus a little JavaScript. There's no framework and no build step: the files in this folder are exactly what visitors get.
+- **Look:** copied from the main K3 site (`K3Professional/k3-website`): `css/style.css`, the fonts and the logo. Anything new for the Philippines goes in `css/ph.css`.
+
+## What's in the folder
+
+| File / folder | What it is |
+| --- | --- |
+| `index.html` | The main page: Academy, specialties, career services, downloads, free tools, team, FAQ, contact |
+| `verify.html` | The public certificate check page |
+| `data/certificates.json` | The list of issued certificates that `verify.html` reads |
+| `css/` | `style.css` (from the main K3 site), `fonts.css`, `ph.css` (Philippines additions) |
+| `fonts/` | Self-hosted fonts (Playfair Display, DM Sans), so pages load fast with no Google requests |
+| `images/` | Logo, favicon and photos |
+
+## How to update prices
+
+Prices are typed directly into `index.html`. Search for the old price (for example `₱999`) and change it everywhere it appears: on the card, in the "or 2 × ..." line under it, and in the FAQ if it's mentioned there.
+
+Keep the prices the same as checkout. If a price changes in checkout, change it here too, and the other way round.
+
+## How to update links (buttons)
+
+Every sign-up, booking and buy button gets its address from the `LINKS` list near the bottom of `index.html`:
+
+```js
+const LINKS = {
+  checklist: "",  // free VA Starter Checklist sign-up
+  book: "",       // booking page
+  starter: "",    // checkout: VA Starter
+  ...
+};
+```
+
+Paste the full web address between the quotes, for example `starter: "https://example.com/checkout/va-starter",`. A button with an empty link scrolls to the "Your Next Step" contact section, so nothing ever breaks.
+
+## How to add certificates
+
+1. Run the certificate kit (`make_certificates.py`). It writes a `certificates.json` file.
+2. Copy that file into this folder's `data/` folder, replacing the old one.
+3. Commit and push (see "How deploys work"). The certificate check page picks up the new list within a minute or two.
+
+The file looks like this. Each key is a certificate ID:
+
+```json
+{
+  "K3-VA-2027-0001": {
+    "name": "Full Name",
+    "program": "Certified K3 Virtual Assistant",
+    "date": "February 14, 2027",
+    "status": "Valid"
+  }
+}
+```
+
+To revoke a certificate, change its `"status"` to `"Revoked"` and push. Don't delete it, so a business checking it sees that it's no longer valid.
+
+A graduate's name, program and date appear on the public check page only if they agreed to it at enrollment.
+
+The link printed on a certificate can open the right result directly: `https://vaph.k3professionalservices.com/verify.html?id=K3-VA-2027-0001`.
+
+## How deploys work
+
+The site will be hosted on **Cloudflare Pages** (free), connected to the GitHub repository `K3Professional/k3-vaph-site` (set up in Phase 2).
+
+- Every push to the `main` branch goes live automatically within a minute or two.
+- There's no build command; Cloudflare serves the folder as it is.
+- To undo a bad change, open the Cloudflare Pages project, go to **Deployments**, and choose **Rollback** on the last good one.
+
+## Rules for this repository
+
+- **This repository is public. Never commit secrets:** no API keys, passwords or private links. The `.gitignore` blocks `.env` files.
+- **Never put paid downloads here** (planners, toolkits, scripts). Checkout delivers them after payment. The `.gitignore` blocks PDF files as a safety net.
+- **Never put internal information here:** business client prices, VA Sparks fees, tester pay or profit numbers.
+- **Never invent testimonials, reviews, student counts or results.**
+- **Certificates:** always call them K3 training certificates, never government (TESDA) credentials.
+- **Jobs:** never promise jobs or placement. The approved wording is "top graduates can be referred to our placement partner."
+- **Location:** describe K3 as "based in Florida, USA."
+- **Contact:** kgray@k3professionalservices.com
+
+## Previewing on your own computer
+
+Open `index.html` in a browser, or for the certificate check to load its list, run a small local server from this folder:
+
+```powershell
+npx serve .
+```
+
+Then open the address it prints (usually http://localhost:3000).

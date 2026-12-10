@@ -1,0 +1,36 @@
+/* K3 Philippines additions. Everything else comes from the main K3 style.css. */
+.card .sub{font-size:.9rem;color:var(--muted);margin:-6px 0 14px}
+.card.featured{border:2px solid var(--gold);box-shadow:0 10px 28px rgba(212,175,53,.22)}
+.card.feature .ticks{flex:1}
+.pay-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:22px}
+.pay-row span.chip{padding:6px 16px;border:1px solid var(--border);border-radius:999px;background:#fff;font-weight:600;font-size:.9rem}
+.compare td.p{white-space:nowrap;font-weight:700;font-family:var(--heading);color:var(--green);text-align:right}
+.compare th.p{text-align:right}
+.table-wrap{overflow-x:auto}
+.tool input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink);min-height:46px}
+.tool label{margin:14px 0 6px;font-size:.92rem}
+.tz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 10px}
+.tz-grid div{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--tint)}
+.tz-grid div:first-child{border-color:var(--gold);background:#fffaf0}
+.tz-name{display:block;font-size:.8rem;color:var(--muted)}
+.tz-grid strong{font-family:var(--heading);font-size:1.15rem;white-space:nowrap}
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.calc-result{margin:18px 0 8px;padding:14px 16px;border-radius:10px;background:var(--tint)}
+.calc-result p{margin:0}
+.ticks.warn li::before{content:"!";color:#b3261e}
+.tier-head{margin:44px 0 18px;font-size:1.35rem}
+.tier-head:first-of-type{margin-top:0}
+.tier-head .small{font-family:var(--body);font-weight:500}
+.card .price .small{font-family:var(--body);font-size:.95rem;font-weight:500}
+.shop-card .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto}
+.shop-card .price{margin:0}
+.steps .num{margin-bottom:8px}
+@media (max-width:600px){
+  .compare{font-size:.92rem}
+  .compare thead{display:none}
+  .compare tr{display:block;border:1px solid var(--border);border-radius:10px;margin-bottom:12px;background:#fff}
+  .compare td{display:block;border:0;padding:6px 14px}
+  .compare td:first-child{padding-top:14px}
+  .compare td:last-child{padding-bottom:14px}
+  .compare td.p{text-align:left}
+}
