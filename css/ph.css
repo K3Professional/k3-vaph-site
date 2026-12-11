@@ -43,3 +43,27 @@
 .legal a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
 .legal .updated{color:var(--muted);font-size:.92rem}
 .site-header .back{white-space:nowrap}
+
+/* ---------- Accessibility and phone fixes (Phase 7) ---------- */
+/* Small gold text on light backgrounds: Antique Gold passes contrast (5:1). */
+.eyebrow,.card .tag{color:#8d6416}
+.dark .eyebrow{color:var(--gold)}
+/* Links inside sentences on dark backgrounds are underlined, not only coloured. */
+.dark p a,.site-footer p a{text-decoration:underline;text-underline-offset:3px}
+/* A clear keyboard focus ring on light and dark backgrounds. */
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--gold);border-radius:6px}
+.site-footer :focus-visible,.dark :focus-visible,.hero :focus-visible{outline-color:#fff}
+/* Phone menu: the toggle stays reachable by keyboard and screen readers. */
+@media (max-width:960px){
+  .menu-toggle{display:block;position:absolute;width:1px;height:1px;opacity:0;margin:0;pointer-events:none}
+  .menu-btn{display:flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:0}
+  .menu-toggle:focus-visible + .menu-btn{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--gold);border-radius:6px}
+}
+/* Phone tap targets: at least 44px tall. */
+@media (max-width:600px){
+  .site-footer li{margin-bottom:0}
+  .site-footer li a{display:inline-flex;align-items:center;min-height:44px}
+  .site-footer ul.social a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px}
+  .site-footer .bottom > span:last-child{display:flex;flex-wrap:wrap;gap:0 18px}
+  .site-footer .bottom a{display:inline-flex;align-items:center;min-height:44px;margin-left:0}
+}
