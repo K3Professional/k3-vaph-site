@@ -46,7 +46,7 @@
 
 /* ---------- Accessibility and phone fixes (Phase 7) ---------- */
 /* Small gold text on light backgrounds: Antique Gold passes contrast (5:1). */
-.eyebrow,.card .tag{color:#8d6416}
+.eyebrow,.card .tag,.team .role{color:#8d6416}
 .dark .eyebrow{color:var(--gold)}
 /* Links inside sentences on dark backgrounds are underlined, not only coloured. */
 .dark p a,.site-footer p a{text-decoration:underline;text-underline-offset:3px}
