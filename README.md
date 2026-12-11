@@ -75,6 +75,34 @@ The site is hosted on **Cloudflare Pages** (free plan), in the Cloudflare accoun
 - There's no build command; Cloudflare serves the folder as it is.
 - To undo a bad change, open the Cloudflare Pages project, go to **Deployments**, and choose **Rollback** on the last good one.
 
+## The Philippines-only gate
+
+`functions/_middleware.js` runs on Cloudflare before each page is shown. It uses Cloudflare's guess of the visitor's country:
+
+- **In the Philippines:** the site shows normally.
+- **Anywhere else:** the visitor is sent to `outside-ph.html`, which explains that the programs and peso prices are for Filipinos in the Philippines. It offers two buttons:
+  - **"I'm a Filipino working abroad"** saves a cookie (`k3_ofw=1`, 90 days) and takes them on to the page they asked for.
+  - **"Go to K3 Professional Services (US)"** goes to the main K3 site.
+- **Never gated:** the certificate check (`verify`, `data/certificates.json`), the gate page itself, `privacy`, `terms`, `robots.txt`, `sitemap.xml`, and the `css/`, `fonts/` and `images/` folders. `_routes.json` keeps those files from running the gate at all, which keeps them fast and free.
+- **Crawlers go through,** so link previews and search listings work: Facebook (`facebookexternalhit`, `Facebot`), Google, Bing, LinkedIn, X/Twitter and TikTok. They visit from outside the Philippines, so without this, Facebook previews and Google listings would break.
+- **Which countries go straight through:** only the Philippines. To add one, put its two-letter code in `ALLOWED_COUNTRIES` at the top of `functions/_middleware.js` (for example `new Set(["PH", "AE"])`).
+- **If Cloudflare doesn't know the country,** the visitor is let in rather than blocked.
+
+**This is a friendly filter, not a lock.** Anyone using a VPN set to the Philippines gets straight through, and anyone can tap "I'm a Filipino working abroad". The real protection is the checkout: peso prices are charged only through checkout with Philippine payment methods and details.
+
+**Testing the gate on your own computer:** run the local Cloudflare server from this folder (needs Node.js):
+
+```powershell
+npx wrangler@4 pages dev . --port 8788
+```
+
+Then open these addresses. Faking a country this way only works on your computer, never on the live site:
+
+- http://localhost:8788/?k3_country=PH shows the site, as a visitor in the Philippines sees it.
+- http://localhost:8788/?k3_country=US shows the gate page.
+
+To start over after testing the button, delete the `k3_ofw` cookie, or use a private window.
+
 ## Rules for this repository
 
 - **This repository is public. Never commit secrets:** no API keys, passwords or private links. The `.gitignore` blocks `.env` files.

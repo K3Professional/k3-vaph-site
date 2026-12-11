@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Filipinos in the Philippines | K3 Philippines</title>
+<meta name="description" content="K3 Philippines programs and peso prices are for Filipinos in the Philippines.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b4b3d">
+<link rel="icon" href="/images/favicon.png">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/ph.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="https://www.k3professionalservices.com"><img src="/images/k3-logo-256.webp" alt="K3 Professional Services home" width="48" height="48"></a>
+  </div>
+</header>
+
+<main>
+<section class="hero page-hero">
+  <div class="container center narrow">
+    <span class="pill">K3 Philippines</span>
+    <h1>This Site Is for <em>Filipinos in the Philippines</em></h1>
+    <p class="lead">The K3 VA Academy, career services and planners on this site, and their prices in pesos, are made for Filipinos living in the Philippines.</p>
+    <div class="btn-row">
+      <a class="btn btn-gold" id="ofw" href="/abroad">I'm a Filipino working abroad</a>
+      <a class="btn btn-outline" href="https://www.k3professionalservices.com">Go to K3 Professional Services (US)</a>
+    </div>
+    <p class="small" style="margin-top:22px">Choosing "I'm a Filipino working abroad" saves a small cookie so we don't ask again for 90 days.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container center narrow">
+    <h2>Checking a K3 Certificate?</h2>
+    <p class="lead">Businesses anywhere in the world can confirm a K3 VA Academy certificate.</p>
+    <div class="btn-row"><a class="btn btn-green" href="/verify">Check a certificate</a></div>
+    <p class="small" style="margin-top:22px">Questions? Email <a href="mailto:kgray@k3professionalservices.com">kgray@k3professionalservices.com</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>&copy; <span id="yr">2026</span> K3 Professional Services, LLC. Based in Florida, USA.</span>
+      <span><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  // Send overseas Filipinos back to the page they first asked for.
+  const next = new URLSearchParams(location.search).get('next');
+  if (next && next.startsWith('/') && !next.startsWith('//')) {
+    document.getElementById('ofw').href = '/abroad?next=' + encodeURIComponent(next);
+  }
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+<!-- Cloudflare Web Analytics (no cookies). The token is public by design; it is not a secret. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4d8f30899bcf40118890773991ee76a5"}'></script>
+</body>
+</html>
