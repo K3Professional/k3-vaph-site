@@ -64,17 +64,35 @@ If a price changes in Resumaire (`config/ph-catalog.json` there), change it on t
 
 Answers land in the form's **Responses** tab, and you can open them in Excel.
 
-## How to add certificates
+## Certificates: how the check works and how to add graduates
 
-1. Run the certificate kit (`make_certificates.py`). It writes a `certificates.json` file.
-2. Copy that file into this folder's `data/` folder, replacing the old one.
-3. Commit and push (see "How deploys work"). The certificate check page picks up the new list within a minute or two.
+The certificate check page (`/verify`) looks in two places, in this order:
+
+1. **Resumaire, live.** Certificates Resumaire issues (automatically when a student finishes an Academy course, or "by hand" in Admin → Academy → Certificates) show up immediately. Revoking one in Resumaire shows up immediately too. Nothing needs to be copied to this site.
+2. **`data/certificates.json` on this site.** This is only for certificates made with the K3 certificate kit outside Resumaire.
+
+If an ID is in both, Resumaire's answer is shown.
+
+**Numbers never overlap.** Resumaire numbers its certificates from 0001 upward (K3-VA-2027-0001, -0002, ...). **Certificates made with the kit start at 9001** (K3-VA-2027-9001, -9002, ...). Never reuse a number.
+
+Wherever possible, issue certificates in Resumaire (by hand if the VA trained elsewhere): it records the graduate's consent and handles revoking. Use the kit only when that isn't possible.
+
+### Adding graduates with the kit
+
+1. In the kit's `graduates.csv`, give each graduate the next free number from 9001 up (`cert_id,name,program,date`).
+2. Run the kit: `python make_certificates.py graduates.csv`. It makes one PDF per graduate in `out/` and updates the kit's `certificates.json`.
+3. Copy the kit's `certificates.json` over this site's `data/certificates.json`.
+4. Commit and push (see "How deploys work"). The check page has the new list within a minute or two.
+
+Kit notes:
+- The kit needs **Python** and **Playwright** (`pip install playwright` then `playwright install chromium`). Python isn't installed on the office computer yet.
+- On Windows, the kit's date line (`%-d`) stops with an error. Change `date.strftime("%B %-d, %Y")` to `f"{date:%B} {date.day}, {date.year}"` before running it there.
 
 The file looks like this. Each key is a certificate ID:
 
 ```json
 {
-  "K3-VA-2027-0001": {
+  "K3-VA-2027-9001": {
     "name": "Full Name",
     "program": "Certified K3 Virtual Assistant",
     "date": "February 14, 2027",
@@ -83,11 +101,16 @@ The file looks like this. Each key is a certificate ID:
 }
 ```
 
-To revoke a certificate, change its `"status"` to `"Revoked"` and push. Don't delete it, so a business checking it sees that it's no longer valid.
+To revoke a kit certificate, change its `"status"` to `"Revoked"` and push. Don't delete it, so a business checking it sees that it's no longer valid.
 
-A graduate's name, program and date appear on the public check page only if they agreed to it at enrollment.
+**Privacy:**
+- A graduate's name, program and date appear on the public check page only if they agreed to it at enrollment.
+- This repository is **public**, so names in `data/certificates.json` can also be read on GitHub, and they stay in the repository's history even after removal.
+- Resumaire-issued certificates never come here, which is one more reason to prefer them.
 
-The link printed on a certificate can open the right result directly: `https://vaph.k3professionalservices.com/verify.html?id=K3-VA-2027-0001`.
+**Links on certificates:** `https://vaph.k3professionalservices.com/verify?id=K3-VA-2027-0001` opens the check with the result already shown (`verify.html?id=...` works too).
+
+**Known limit:** Resumaire allows 60 checks an hour per visitor. After that, or if Resumaire can't be reached, the page only looks in `certificates.json` and may say "not found" for a Resumaire certificate. The message tells the visitor to try again in an hour.
 
 ## How deploys work
 

@@ -77,14 +77,29 @@
 
 <script>
 {
+  // Certificates are checked in two places, in this order:
+  //   1. Resumaire's live list (certificates issued in Resumaire, always current).
+  //   2. data/certificates.json (certificates made with the K3 certificate kit, numbered 9001 and up).
+  const LIVE_API = 'https://resumaire.com/api/verify?id=';
+  const ID_FORMAT = /^K3-VA-\d{4}-\d{4,}$/;
   const form = document.getElementById('verify-form');
   const input = document.getElementById('cert-id');
   const box = document.getElementById('result');
   let registry = null;
 
+  // Resumaire answers 200 with { id, name, program, date, status } when it has the certificate.
+  // Any other answer (not found, too many checks, offline) is treated as "not found there".
+  async function fromResumaire(id) {
+    try {
+      const res = await fetch(LIVE_API + encodeURIComponent(id), { cache: 'no-store' });
+      if (!res.ok) return null;
+      const c = await res.json();
+      return c && c.name ? c : null;
+    } catch { return null; }
+  }
   async function load() {
     if (registry) return registry;
-    const res = await fetch('data/certificates.json', { cache: 'no-store' });
+    const res = await fetch('/data/certificates.json', { cache: 'no-store' });
     if (!res.ok) throw new Error('not available');
     registry = await res.json();
     return registry;
@@ -109,17 +124,26 @@
     e.preventDefault();
     const id = input.value.trim().toUpperCase();
     if (!id) return;
+    if (!ID_FORMAT.test(id)) {
+      show('bad', null, 'That doesn\'t look like a K3 certificate ID. It should look like K3-VA-2027-0001.');
+      return;
+    }
+    const btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Checking…';
     try {
-      const data = await load();
-      const c = data[id];
-      if (c) {
-        show(c.status === 'Valid' ? 'ok' : 'bad', [['Certificate ID', id], ['Name', c.name], ['Program', c.program], ['Issued', c.date], ['Status', c.status]],
-          c.status === 'Valid' ? '✓ This is a valid K3 certificate' : 'This certificate is not currently valid');
-      } else {
-        show('bad', null, 'No certificate found with that ID. Check the ID and try again, or email us.');
+      let c = await fromResumaire(id);
+      if (!c) {
+        try { c = (await load())[id] || null; } catch { c = null; }
       }
-    } catch {
-      show('bad', null, 'The certificate list could not load. Please try again later or email us.');
+      if (c) {
+        const valid = c.status === 'Valid';
+        show(valid ? 'ok' : 'bad', [['Certificate ID', id], ['Name', c.name], ['Program', c.program], ['Issued', c.date], ['Status', c.status]],
+          valid ? '✓ This is a valid K3 certificate' : 'This certificate is not currently valid');
+      } else {
+        show('bad', null, 'No certificate found with that ID. Check the ID and try again. If it still isn\'t found, try again in an hour or email us.');
+      }
+    } finally {
+      btn.disabled = false; btn.textContent = 'Check certificate';
     }
   });
   const fromLink = new URLSearchParams(location.search).get('id') || location.hash.slice(1);
