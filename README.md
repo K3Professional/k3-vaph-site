@@ -65,8 +65,12 @@ The link printed on a certificate can open the right result directly: `https://v
 
 ## How deploys work
 
-The site will be hosted on **Cloudflare Pages** (free), connected to the GitHub repository `K3Professional/k3-vaph-site` (set up in Phase 2).
+The site is hosted on **Cloudflare Pages** (free plan), in the Cloudflare account for k3professionalservices@outlook.com, project **k3-vaph-site**, connected to the GitHub repository `K3Professional/k3-vaph-site`.
 
+- **Addresses:** https://vaph.k3professionalservices.com (main) and https://k3-vaph-site.pages.dev (Cloudflare's own address for the same site).
+- **DNS:** the domain's DNS is at **Hostinger**. The only record for this site is a CNAME: `vaph` → `k3-vaph-site.pages.dev`. The main K3 site and the notary site stay on Netlify, untouched.
+- **Visitor stats:** Cloudflare Web Analytics (free, no cookies). See them in Cloudflare under **Analytics → Web analytics**. The snippet sits at the bottom of every page; copy it into any new page.
+- **Pretty addresses:** Cloudflare drops `.html`, so `verify.html?id=...` redirects to `verify?id=...`. Both work, and the ID is kept.
 - Every push to the `main` branch goes live automatically within a minute or two.
 - There's no build command; Cloudflare serves the folder as it is.
 - To undo a bad change, open the Cloudflare Pages project, go to **Deployments**, and choose **Rollback** on the last good one.
