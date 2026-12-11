@@ -129,6 +129,21 @@ Then open these addresses. Faking a country this way only works on your computer
 
 To start over after testing the button, delete the `k3_ofw` cookie, or use a private window.
 
+## Other pages
+
+| File | What it is |
+| --- | --- |
+| `privacy.html` | Privacy notice (Philippine Data Privacy Act of 2012). Update the date at the top when you change it. |
+| `terms.html` | Terms: payments, installments, refunds (all sales final; one reschedule with 48 hours' notice), certificates, acceptable use. |
+| `outside-ph.html` | The page visitors outside the Philippines see (see the gate section above). |
+| `404.html` | Shown for any address that doesn't exist. |
+| `robots.txt`, `sitemap.xml` | For search engines. Add any new public page to `sitemap.xml`. |
+| `images/share.png` | The 1200×630 picture Facebook, Messenger and LinkedIn show when someone shares a link. Every page names it in its `og:image` tag. |
+
+**When you add a new page,** copy the `<head>` tags (title, description, `og:` and `twitter:` tags), the footer with the Privacy and Terms links, and the analytics snippet from an existing page.
+
+**After changing the share image,** paste the site address into Facebook's Sharing Debugger (developers.facebook.com/tools/debug) and click **Scrape Again**, so Facebook drops its old copy.
+
 ## Rules for this repository
 
 - **This repository is public. Never commit secrets:** no API keys, passwords or private links. The `.gitignore` blocks `.env` files.

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /outside-ph
+Disallow: /abroad
+
+Sitemap: https://vaph.k3professionalservices.com/sitemap.xml

@@ -34,3 +34,12 @@
   .compare td:last-child{padding-bottom:14px}
   .compare td.p{text-align:left}
 }
+/* Privacy, terms and other plain text pages */
+.legal{padding-top:56px}
+.legal h2{font-size:1.5rem;margin-top:40px}
+.legal h3{font-size:1.1rem;margin-top:24px}
+.legal ul{padding-left:1.2em;margin:0 0 1em}
+.legal li{margin-bottom:.4em}
+.legal a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+.legal .updated{color:var(--muted);font-size:.92rem}
+.site-header .back{white-space:nowrap}
