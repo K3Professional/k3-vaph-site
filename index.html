@@ -178,6 +178,12 @@
         <div class="card"><p class="q">Speed test and backup plan</p><p>Proof of your internet speed, plus your plan for brownouts and outages.</p></div>
         <div class="card"><p class="q">Practice trial task</p><p>A realistic trial task, done and reviewed, so a paid trial feels familiar.</p></div>
       </div>
+      <div class="card center narrow" id="placement" style="margin-top:28px">
+        <span class="tag">Optional · Certified graduates</span>
+        <h3>Interested in Placement?</h3>
+        <p>Top graduates can be referred to our placement partner, which matches VAs with US businesses. If you've earned your Certified K3 VA certificate and would like to be considered, tell us here. It takes two minutes, and you choose whether we may share your details with our placement partner.</p>
+        <a class="btn btn-green" data-link="placement" href="#contact">Tell Us You're Interested</a>
+      </div>
     </div>
 
     <div style="margin-top:56px">
@@ -208,6 +214,7 @@
       <div class="card"><p class="q">Social Media VA</p><p>Plan, create and schedule posts with Canva and a content calendar.</p></div>
       <div class="card"><p class="q">AI-Powered VA</p><p>Use AI assistants to work faster, with checks for accuracy and privacy.</p></div>
     </div>
+    <div class="center" style="margin-top:32px"><a class="btn btn-green" data-link="specialty" href="#contact">Enroll in a Specialty</a></div>
   </div>
 </section>
 
@@ -249,8 +256,9 @@
     <div class="center" style="margin-top:36px">
       <a class="btn btn-green" data-link="services" href="#contact">Book a Service</a>
       <a class="btn btn-gold" data-link="book" href="#contact">Book a Free 15-Minute Call</a>
-      <div class="pay-row"><span class="small">Pay with:</span><span class="chip">PayPal</span><span class="chip">Debit or credit card</span><span class="chip">GCash &amp; Maya, coming soon</span><span class="chip">Pay later with BillEase or SPayLater, coming soon</span></div>
+      <div class="pay-row"><span class="small">Pay with:</span><span class="chip">Philippine debit or credit card</span><span class="chip">GCash &amp; Maya, coming soon</span><span class="chip">Pay later with BillEase or SPayLater, coming soon</span></div>
       <p class="small" style="margin-top:12px"><strong>Split payments:</strong> anything ₱3,499 and up can be paid in installments. Installment prices are shown under each price.</p>
+      <p class="small"><strong>Checkout is on Resumaire,</strong> K3's career platform. You'll sign up with your Philippine mobile number, then pay in pesos.</p>
     </div>
   </div>
 </section>
@@ -383,7 +391,8 @@
     <span class="eyebrow">Now Welcoming Founding Students</span>
     <h2>Be One of Our First Success Stories</h2>
     <p class="lead">Join the first Certified K3 VA class at the founding price of ₱2,499, limited to 20 seats. In return, we ask for honest feedback on the program.</p>
-    <div class="btn-row"><a class="btn btn-gold" data-link="founding" href="#contact">Join the Waitlist</a></div>
+    <div class="btn-row"><a class="btn btn-gold" data-link="founding" href="#contact">Claim a Founding Seat</a></div>
+    <p class="small" style="margin-top:14px">Seats close automatically once all 20 are taken.</p>
   </div>
 </section>
 
@@ -397,7 +406,7 @@
     <details class="faq"><summary>Do I need experience to join?</summary><p>No. VA Starter and the Certified program are made for beginners. If you already work as a VA, the specialty certificates and mock interview help you raise your rate.</p></details>
     <details class="faq"><summary>When are the live classes?</summary><p>In Philippine evening time, so you can join after work or school. Every class is recorded if you miss it.</p></details>
     <details class="faq"><summary>Will K3 find me a client?</summary><p>We don't promise jobs. Certified graduates finish placement-ready, and top graduates can be referred to our placement partner, which matches VAs with US businesses. We'll always be honest about where you stand.</p></details>
-    <details class="faq"><summary>How do I pay? Can I pay in installments?</summary><p>PayPal or a debit or credit card today, with GCash, Maya and pay-later options (BillEase, SPayLater) coming soon. Anything ₱3,499 and up can be split: the Certified program into 2 payments of ₱1,850, the VA Pro Bundle into 3 payments of ₱1,900, and premium one-on-one services as shown under each price.</p></details>
+    <details class="faq"><summary>How do I pay? Can I pay in installments?</summary><p>Checkout is on Resumaire, K3's career platform, where you sign up with your Philippine mobile number. You can pay with a Philippine debit or credit card today, with GCash, Maya and pay-later options (BillEase, SPayLater) coming soon. Anything ₱3,499 and up can be split: the Certified program into 2 payments of ₱1,850, the VA Pro Bundle into 3 payments of ₱1,900, and premium one-on-one services as shown under each price.</p></details>
     <details class="faq"><summary>Is the first call free?</summary><p>Yes. Everyone can book one free 15-minute call. We learn about your goals and point you to the right next step.</p></details>
   </div>
 </section>
@@ -423,7 +432,7 @@
         <p>VA training, K3 certificates and career services for Filipinos building a remote career.</p>
         <h4 style="margin-top:28px">Follow Us</h4>
         <ul class="social">
-          <li><a data-link="facebook" href="#contact">Facebook</a></li>
+          <li><a data-link="facebook" data-hide-empty href="#contact">Facebook</a></li>
           <li><a href="https://www.tiktok.com/@k3professionalservices" rel="noopener" target="_blank">TikTok</a></li>
           <li><a href="https://www.instagram.com/k3professionalservices/" rel="noopener" target="_blank">Instagram</a></li>
           <li><a href="https://www.linkedin.com/company/146724626" rel="noopener" target="_blank">LinkedIn</a></li>
@@ -470,22 +479,29 @@
 
 <script>
 {
-  // Paste your real links here. Any link left empty keeps pointing to the "Your Next Step" section.
+  // Paste your real links here. Any link left empty keeps pointing to the "Your Next Step" section
+  // (links marked data-hide-empty are hidden instead).
+  // Checkout is on Resumaire: its peso price list is public, and buying needs a Philippine mobile number.
+  const PRICES = "https://resumaire.com/ph/pricing";
   const LINKS = {
-    checklist: "",  // systeme.io opt-in page for the free VA Starter Checklist
-    live: "",       // sign-up page for the free monthly live session
-    book: "",       // Microsoft Bookings page (show times in Manila time)
-    starter: "",    // checkout: VA Starter ₱999
-    certified: "",  // checkout: Certified K3 VA ₱3,499 / 2 x ₱1,850
-    bundle: "",     // checkout: VA Pro Bundle ₱5,499
-    founding: "",   // founding cohort waitlist form
-    services: "",   // checkout or order form for career services
-    planner: "", toolkit: "", jobhunt: "", scripts: "", dlbundle: "", // download checkouts
-    facebook: ""    // K3 Philippines Facebook Page or group
+    checklist: "",  // systeme.io opt-in page for the free VA Starter Checklist (not ready yet)
+    live: "",       // sign-up page for the free monthly live session (not ready yet)
+    book: "https://bookings.cloud.microsoft/book/ConsultingAppointments@k3professionalservices.com/?ismsaljsauthenabled", // Microsoft Bookings
+    starter: PRICES + "#g-academy",    // VA Starter ₱999
+    certified: PRICES + "#g-academy",  // Certified K3 VA ₱3,499 / 2 x ₱1,850
+    bundle: PRICES + "#g-academy",     // VA Pro Bundle ₱5,499
+    founding: PRICES + "#g-academy",   // Founding cohort ₱2,499 (Resumaire stops at 20 seats)
+    specialty: PRICES + "#g-specialty", // the six specialty certificates
+    services: PRICES + "#g-labs",      // labs, career services, one-on-one, VA Circle
+    planner: PRICES + "#g-downloads", toolkit: PRICES + "#g-downloads", jobhunt: PRICES + "#g-downloads",
+    scripts: PRICES + "#g-downloads", dlbundle: PRICES + "#g-downloads",
+    placement: "",  // Microsoft Forms: "Interested in placement?" for Certified graduates (not ready yet)
+    facebook: ""    // K3 Philippines Facebook Page or group (not ready yet; the link stays hidden)
   };
   document.querySelectorAll('[data-link]').forEach(a => {
     const url = LINKS[a.dataset.link];
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else if (a.hasAttribute('data-hide-empty')) { (a.closest('li') || a).hidden = true; }
   });
   document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { document.getElementById('menu').checked = false; }));
   document.getElementById('yr').textContent = new Date().getFullYear();

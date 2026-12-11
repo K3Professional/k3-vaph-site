@@ -36,7 +36,33 @@ const LINKS = {
 };
 ```
 
-Paste the full web address between the quotes, for example `starter: "https://example.com/checkout/va-starter",`. A button with an empty link scrolls to the "Your Next Step" contact section, so nothing ever breaks.
+Paste the full web address between the quotes, for example `checklist: "https://example.systeme.io/checklist",`. A button with an empty link scrolls to the "Your Next Step" contact section, so nothing ever breaks. The Facebook link is hidden until its address is filled in.
+
+**Where the links go today (December 2026):**
+
+| Link | Goes to |
+| --- | --- |
+| Every buy / enroll button | Resumaire's public peso price list, at the right section: `https://resumaire.com/ph/pricing#g-academy` (also `#g-specialty`, `#g-labs`, `#g-downloads`). Buying there needs a Philippine mobile number. |
+| Founding cohort | The same Academy section. Resumaire sells the 20 seats and stops on its own when they're gone. |
+| Book a free call | Your Microsoft Bookings page (ConsultingAppointments) |
+| Free checklist, free live session, placement form, Facebook | Not ready yet, so they point to the contact section (Facebook is hidden) |
+
+If a price changes in Resumaire (`config/ph-catalog.json` there), change it on this site too.
+
+## The "Interested in placement?" form (Microsoft Forms)
+
+1. Go to **forms.office.com** (signed in with your K3 Microsoft 365 account), then **New Form**. Title: *Interested in placement? (Certified K3 VA graduates)*.
+2. Add these questions:
+   1. **Full name** (Text, required)
+   2. **Email** (Text, required)
+   3. **Certificate ID** (Text, required). Subtitle: *Printed at the bottom of your certificate, for example K3-VA-2027-0001.*
+   4. **Specialty certificates you've earned** (Choice, allow multiple answers): Client Success Specialist · Medical Admin VA · Customer Experience & Mystery Shopper · Chatbot & Website Tester · Social Media VA · AI-Powered VA · None yet
+   5. **Portfolio link** (Text, optional). Subtitle: *Your Resumaire portfolio, for example https://resumaire.com/p/your-name, or any other link.*
+   6. **Consent** (Choice, required, one option): *I agree that K3 Professional Services may share my name, email, certificate ID, specialties and portfolio link with its placement partner so they can consider me. I understand this is not a promise of a referral, placement or job.*
+3. **Settings:** *Anyone can respond*; turn **off** "Record name".
+4. Click **Collect responses**, copy the link, and paste it into `placement: ""` in `index.html`.
+
+Answers land in the form's **Responses** tab, and you can open them in Excel.
 
 ## How to add certificates
 
