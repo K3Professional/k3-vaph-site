@@ -93,7 +93,7 @@ details.faq[open]{border-color:var(--gold)}
 @media (max-width:700px){
   .sticky-cta{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,57,46,.97);box-shadow:0 -6px 20px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .25s ease}
   .sticky-cta.show{transform:none}
-  .sticky-cta .btn{flex:1;min-height:46px;padding:10px 12px;font-size:.92rem;text-align:center;justify-content:center}
+  .sticky-cta .btn{flex:1;min-height:46px;padding:10px 8px;font-size:.88rem;white-space:nowrap;text-align:center;justify-content:center}
   .sticky-cta .btn-outline{color:#fff;border-color:rgba(255,255,255,.6)}
   body.has-sticky .site-footer{padding-bottom:84px}
 }
