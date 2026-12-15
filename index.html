@@ -62,7 +62,7 @@
     <p class="lead">Virtual assistant training with K3 certificates, ATS resumes, mock interviews and printable planners, priced in pesos for Filipinos building a remote career. Kaya mo 'to. We'll show you how.</p>
     <div class="btn-row">
       <a class="btn btn-gold" href="#academy">See the VA Academy</a>
-      <a class="btn btn-outline" data-link="checklist" href="#contact">Download the Free Checklist</a>
+      <a class="btn btn-outline" href="/sample-lesson">Try a Free Lesson</a>
     </div>
     <div class="btn-row"><a class="btn btn-outline btn-sm" data-link="book" href="#contact">Book a Free 15-Minute Call</a></div>
   </div>
@@ -75,7 +75,13 @@
       <h2>Not Ready to Pay? Start Here, Free</h2>
       <p class="lead">No payment needed. Learn what US clients expect, then choose your next step when you're ready.</p>
     </div>
-    <div class="grid g2">
+    <div class="grid g3">
+      <div class="card feature">
+        <span class="tag">New · about 10 minutes</span>
+        <h3>Free Sample Lesson</h3>
+        <p>A real lesson from VA Starter: write emails and chat messages a busy US client reads in 30 seconds. With an exercise and a quiz that marks your answers.</p>
+        <a class="btn btn-gold" href="/sample-lesson">Try the Free Lesson</a>
+      </div>
       <div class="card feature">
         <h3>Free VA Starter Checklist</h3>
         <p>A one-page list of the skills, tools and profile steps US clients look for before they hire a virtual assistant. Instant download, no sign-up.</p>
@@ -144,6 +150,7 @@
           <li>Quiz and K3 certificate of completion</li>
         </ul>
         <a class="btn btn-outline" data-link="starter" href="#contact">Start VA Starter</a>
+        <p class="small center" style="margin:10px 0 0"><a href="/sample-lesson">Try Lesson 2 free first →</a></p>
       </div>
       <div class="card feature featured">
         <span class="tag">Founding cohort · 20 seats</span>
@@ -433,7 +440,7 @@
       <h2>From Free Checklist to K3 Certificate</h2>
     </div>
     <div class="grid g4 steps">
-      <div class="card"><p class="num">1</p><h3>Start Free</h3><p>Get the VA Starter Checklist and join our free monthly live session.</p></div>
+      <div class="card"><p class="num">1</p><h3>Start Free</h3><p>Try a <a href="/sample-lesson">free lesson</a>, get the VA Starter Checklist, and join our free monthly live session.</p></div>
       <div class="card"><p class="num">2</p><h3>Choose Your Path</h3><p>Pick the program, service or planner that fits your goal and budget.</p></div>
       <div class="card"><p class="num">3</p><h3>Learn &amp; Practice</h3><p>Live classes in PH evening time, recordings, real tasks and feedback.</p></div>
       <div class="card"><p class="num">4</p><h3>Get Certified</h3><p>Pass the quiz, project and mock interview to earn your K3 certificate.</p></div>
@@ -536,6 +543,10 @@
   </div>
 </footer>
 
+<div class="sticky-cta" id="sticky-cta" aria-label="Quick links">
+  <a class="btn btn-outline" href="/sample-lesson">Free Lesson</a>
+  <a class="btn btn-gold" data-link="founding" href="#founding">Founding Seat ₱2,499</a>
+</div>
 <script>
 {
   // Paste your real links here. Any link left empty keeps pointing to the "Your Next Step" section
@@ -569,6 +580,14 @@
   });
   document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { document.getElementById('menu').checked = false; }));
   document.getElementById('yr').textContent = new Date().getFullYear();
+  // Phone: show the quick-links bar once the hero has scrolled away.
+  const sticky = document.getElementById("sticky-cta");
+  const hero = document.querySelector(".hero");
+  if (sticky && hero && "IntersectionObserver" in window) {
+    document.body.classList.add("has-sticky");
+    new IntersectionObserver(([e]) => sticky.classList.toggle("show", !e.isIntersecting)).observe(hero);
+  }
+
 
   // Time zone helper: Manila is UTC+8 all year (no daylight saving).
   const zones = [
