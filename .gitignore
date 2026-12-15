@@ -18,3 +18,5 @@ node_modules/
 Thumbs.db
 desktop.ini
 *.tmp
+!K3-10-Phrases-Phone.pdf
+!K3-10-Phrases-A4.pdf
