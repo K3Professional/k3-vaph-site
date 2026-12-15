@@ -152,7 +152,7 @@
     <p>Here is the same news, written two ways.</p>
     <div class="msg before"><span class="label">Before</span><p>"Good morning ma'am, I hope this message finds you well. I would like to inform you that I have already finished the task you gave me yesterday regarding the spreadsheet."</p></div>
     <div class="msg after"><span class="label">After</span><p>"Hi Dana, the spreadsheet is done. Here's the link: [link]. Next I'll start on the newsletter."</p></div>
-    <p class="why"><strong>Why it works:</strong> the result is in the first five words, the link saves her a reply, and the last line tells her what's next. It took her 5 seconds to read instead of 20.</p>
+    <p class="why"><strong>Why it works:</strong> the result is in the first five words, the link saves her a reply, and the last line tells her what's next. She gets the news at a glance.</p>
 
     <h2><span class="step">Part 4</span><br>In US business, direct is polite</h2>
     <p>At home and in many Philippine offices, a respectful message starts warm and builds up to the point. "Sir," "ma'am" and "po" show respect. That's a good habit, and you don't lose it.</p>
@@ -183,7 +183,7 @@
       <div class="msg before"><span class="label">Before</span><p>"Hello sir, good evening, I just want to let you know that I was able to finish the 10 social media posts already and I put them in the folder."</p></div>
       <label for="rewrite"><strong>Write your version:</strong></label>
       <textarea id="rewrite" placeholder="Hi Mark, ..."></textarea>
-      <p class="counter" id="counter" aria-live="polite">Words: <b>0</b>. The original has 29. Aim for under 25.</p>
+      <p class="counter" id="counter" aria-live="polite">Words: <b>0</b>. The original has 30. Aim for under 25.</p>
       <p><strong>Check your own message:</strong></p>
       <ul class="selfcheck">
         <li><label><input type="checkbox"> It uses Mark's name, not "sir."</label></li>
@@ -194,7 +194,7 @@
       <button class="btn btn-green" type="button" id="show-model">Show a model answer</button>
       <div class="reveal" id="model">
         <div class="msg after" style="margin-top:16px"><span class="label">Model answer</span><p>"Hi Mark, all 10 posts are done and in the Social folder: [link]. Want me to schedule them for next week?"</p></div>
-        <p class="why"><strong>Why it works:</strong> 19 words. The news comes first, the link saves Mark a search, and the question moves the work forward. Yours doesn't have to match. If it ticks all four boxes, it's a good message.</p>
+        <p class="why"><strong>Why it works:</strong> 21 words. The news comes first, the link saves Mark a search, and the question moves the work forward. Yours doesn't have to match. If it ticks all four boxes, it's a good message.</p>
       </div>
     </div>
 
@@ -308,7 +308,7 @@
   ta.addEventListener('input', () => {
     const n = (ta.value.trim().match(/\S+/g) || []).length;
     counter.className = 'counter' + (n > 0 && n < 25 ? ' good' : '');
-    counter.innerHTML = 'Words: <b>' + n + '</b>. The original has 29. ' + (n === 0 ? 'Aim for under 25.' : n < 25 ? 'Nice and short.' : 'Try cutting a few words.');
+    counter.innerHTML = 'Words: <b>' + n + '</b>. The original has 30. ' + (n === 0 ? 'Aim for under 25.' : n < 25 ? 'Nice and short.' : 'Try cutting a few words.');
   });
   document.getElementById('show-model').addEventListener('click', e => {
     document.getElementById('model').classList.add('show');
