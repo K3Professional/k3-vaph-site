@@ -86,6 +86,9 @@
 .download{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:20px 24px;border-radius:var(--radius);background:var(--tint);border:1px solid var(--border);margin:26px 0}
 .download p{margin:0}
 .progress{position:fixed;top:0;left:0;height:4px;background:var(--gold);width:0;z-index:100;transition:width .1s}
+.mini-nav{display:flex;align-items:center;gap:18px}
+.mini-nav a:not(.btn){font-weight:600}
+@media (max-width:600px){.mini-nav .hide-sm{display:none}}
 </style>
 </head>
 <body>
@@ -93,9 +96,9 @@
 <header class="site-header">
   <div class="container">
     <a class="brand" href="/"><img src="images/k3-logo-256.webp" alt="K3 Professional Services Logo" width="48" height="48"></a>
-    <nav class="nav" aria-label="Main" style="display:flex">
-      <a href="/#academy">VA Academy</a>
-      <a class="btn btn-gold btn-sm" href="/">Back to K3 Philippines</a>
+    <nav class="mini-nav" aria-label="Main">
+      <a class="hide-sm" href="/#academy">VA Academy</a>
+      <a class="btn btn-gold btn-sm" href="/">K3 Philippines home</a>
     </nav>
   </div>
 </header>
