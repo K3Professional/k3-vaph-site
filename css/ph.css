@@ -98,3 +98,5 @@ details.faq[open]{border-color:var(--gold)}
   body.has-sticky .site-footer{padding-bottom:84px}
 }
 @media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+
+.grid-nine{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
