@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free VA Typing Test and Internet Speed Check | K3 Philippines</title>
+<meta name="description" content="Free typing test for virtual assistants: get your words per minute and accuracy in one minute, plus how to check and record your internet speed for US clients.">
+<meta name="theme-color" content="#1b4b3d">
+<link rel="canonical" href="https://vaph.k3professionalservices.com/va-readiness">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K3 Philippines">
+<meta property="og:title" content="Free VA Typing Test and Internet Speed Check">
+<meta property="og:description" content="Find your typing speed and accuracy in one minute, and check your internet like a US client would.">
+<meta property="og:url" content="https://vaph.k3professionalservices.com/va-readiness">
+<meta property="og:image" content="https://vaph.k3professionalservices.com/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.png">
+<link rel="preload" href="/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ph.css">
+<style>
+.wrap{max-width:780px;margin:0 auto}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.meta-row span{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:.9rem;color:#fff}
+.mini-nav{display:flex;align-items:center;gap:18px}
+.mini-nav a:not(.btn){font-weight:600}
+@media (max-width:600px){.mini-nav .hide-sm{display:none}}
+.panel{padding:26px;border-radius:var(--radius);background:#fff;border:1px solid var(--border);box-shadow:0 2px 10px rgba(18,53,43,.05)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.controls label{font-weight:600;font-size:.95rem}
+.controls select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:#fff}
+.stats{display:flex;gap:10px}
+.stat{min-width:84px;text-align:center;padding:8px 12px;border-radius:10px;background:var(--tint);border:1px solid var(--border)}
+.stat b{display:block;font-family:var(--heading);font-size:1.5rem;line-height:1.1;color:var(--green)}
+.stat span{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.passage{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:1.08rem;line-height:1.8;padding:18px 20px;border-radius:10px;background:#f7faf9;border:1px solid var(--border);user-select:none;-webkit-user-select:none;white-space:pre-wrap;word-break:break-word}
+.passage .ok{color:#1e6b41}
+.passage .bad{color:#a3261b;background:#fbe3e0;border-radius:2px}
+.passage .cur{border-left:2px solid var(--gold);margin-left:-2px}
+.passage .todo{color:#6b7f78}
+#typing{display:block;width:100%;box-sizing:border-box;margin-top:14px;min-height:110px;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:1.02rem;line-height:1.6;padding:14px 16px;border-radius:10px;border:2px solid var(--border);resize:vertical}
+#typing:focus{outline:none;border-color:var(--gold)}
+#typing:disabled{background:#f3f5f4}
+.hint{font-size:.92rem;color:var(--muted);margin:8px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.result{display:none;margin-top:22px;padding:24px;border-radius:var(--radius);border:2px solid var(--gold);background:#fffdf6}
+.result.show{display:block}
+.result h3{margin:0 0 4px}
+.result .when{font-size:.92rem;color:var(--muted);margin:0 0 14px}
+.result .big{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.result .big div{flex:1;min-width:130px;padding:14px;border-radius:10px;background:#fff;border:1px solid var(--border);text-align:center}
+.result .big b{display:block;font-family:var(--heading);font-size:2.2rem;color:var(--green);line-height:1.1}
+.result .big span{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.verdict{padding:12px 16px;border-radius:10px;font-weight:600}
+.verdict.pass{background:#f0f8f3;border:1px solid #bfe0cb;color:#1e6b41}
+.verdict.notyet{background:#fffaf0;border:1px solid #f0e2b6;color:#8d6416}
+.namefield{display:flex;gap:10px;align-items:center;margin:14px 0 0;flex-wrap:wrap}
+.namefield input{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--border);flex:1;min-width:180px}
+.best{font-size:.92rem;color:var(--muted);margin:10px 0 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.speedgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.speedgrid label{display:block;font-weight:600;font-size:.92rem}
+.speedgrid input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--border);margin-top:4px}
+.check{list-style:none;padding:0;margin:12px 0 0}
+.check li{padding:8px 12px;border-radius:8px;margin-bottom:6px;font-size:.98rem}
+.check li.good{background:#f0f8f3;color:#1e6b41}
+.check li.low{background:#fffaf0;color:#8d6416}
+.note{font-size:.9rem;color:var(--muted)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.tips div{padding:14px 16px;border-radius:10px;background:var(--tint);border:1px solid var(--border);font-size:.96rem}
+.tips b{display:block;font-family:var(--heading);margin-bottom:2px}
+@media print{.site-header,.site-footer,.hero,.btns,.controls,#typing,.passage,.hint,#internet,.cta-end{display:none!important}.result{border:2px solid #000}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><img src="images/k3-logo-256.webp" alt="K3 Professional Services Logo" width="48" height="48"></a>
+    <nav class="mini-nav" aria-label="Main">
+      <a class="hide-sm" href="#typing-test">Typing test</a>
+      <a class="hide-sm" href="#internet">Internet check</a>
+      <a class="btn btn-gold btn-sm" href="/">K3 Philippines home</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero page-hero">
+  <div class="container center">
+    <span class="pill">Free VA Readiness Check</span>
+    <h1>Typing Test and <em>Internet Check</em></h1>
+    <p class="lead">US clients often ask two things before they hire a VA: how fast and accurately you type, and how reliable your internet is. Check both here, free, and keep a screenshot of your results for job applications.</p>
+    <div class="meta-row"><span>About 5 minutes</span><span>No sign-up</span><span>Best on a computer</span></div>
+  </div>
+</section>
+
+<section id="typing-test">
+  <div class="container wrap">
+    <h2>Typing test</h2>
+    <p>Type the passage below as accurately as you can. The timer starts with your first key. Mistakes turn red; you can fix them with Backspace, but every mistake still counts against your accuracy. Pasting is turned off.</p>
+
+    <div class="panel">
+      <div class="controls">
+        <div>
+          <label for="length">Test length</label>
+          <select id="length">
+            <option value="60" selected>1 minute</option>
+            <option value="120">2 minutes</option>
+            <option value="180">3 minutes</option>
+          </select>
+        </div>
+        <div class="stats" aria-live="off">
+          <div class="stat"><b id="time">1:00</b><span>Time left</span></div>
+          <div class="stat"><b id="live-wpm">0</b><span>WPM</span></div>
+          <div class="stat"><b id="live-acc">100%</b><span>Accuracy</span></div>
+        </div>
+      </div>
+
+      <div class="passage" id="passage" aria-label="Passage to type"></div>
+      <label class="sr-only" for="typing" style="position:absolute;left:-9999px">Type the passage here</label>
+      <textarea id="typing" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Click here and start typing the passage above…"></textarea>
+      <p class="hint">Tip: look at the passage, not at your keyboard. Steady and accurate beats fast and messy.</p>
+      <div class="btns">
+        <button class="btn btn-green" type="button" id="restart">Restart</button>
+        <button class="btn btn-outline" type="button" id="newtext">New passage</button>
+      </div>
+    </div>
+
+    <div class="result" id="result" aria-live="polite">
+      <h3>Your typing result</h3>
+      <p class="when" id="when"></p>
+      <div class="big">
+        <div><b id="r-wpm">0</b><span>Words per minute</span></div>
+        <div><b id="r-acc">0%</b><span>Accuracy</span></div>
+        <div><b id="r-len">1 min</b><span>Test length</span></div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+      <div class="namefield">
+        <label for="vaname"><b>Your name for the screenshot:</b></label>
+        <input id="vaname" type="text" maxlength="60" placeholder="Optional">
+      </div>
+      <p class="best" id="best"></p>
+      <p class="note">Take a screenshot of this box, including the date, to share with a client or to submit for a K3 certificate. Results stay on this device only; we don't collect them.</p>
+      <div class="btns">
+        <button class="btn btn-green" type="button" id="again">Try again</button>
+        <button class="btn btn-outline" type="button" onclick="window.print()">Print or save as PDF</button>
+      </div>
+    </div>
+
+    <h3 style="margin-top:32px">How the score works</h3>
+    <p><b>Words per minute (WPM)</b> counts correctly typed characters, divided by 5 (the standard length of a "word"), per minute. <b>Accuracy</b> is the share of keys you typed correctly, including mistakes you later fixed. The K3 Data Entry &amp; Research certificate asks for <b>35+ WPM with 95%+ accuracy</b>. That's K3's own standard; each client sets theirs, and many care more about accuracy than speed.</p>
+  </div>
+</section>
+
+<section id="internet" style="background:var(--tint)">
+  <div class="container wrap">
+    <h2>Internet check</h2>
+    <p>Clients want to know you can join video calls and work without dropping off. Use a trusted free speed test, then record your numbers here.</p>
+
+    <div class="panel">
+      <ol class="steps">
+        <li><b>Set up like a work day.</b> Use the same place, device and connection you'll work on. Close streaming, downloads and other apps.</li>
+        <li><b>Run the test.</b> Open <a href="https://speed.cloudflare.com/" target="_blank" rel="noopener">speed.cloudflare.com</a> (free, opens in a new tab) and wait until it finishes.</li>
+        <li><b>Write down four numbers:</b> download speed (Mbps), upload speed (Mbps), latency or "ping" (ms), and jitter (ms).</li>
+        <li><b>Take a screenshot</b> of the result page, with the date and time showing on your screen.</li>
+        <li><b>Test again at your working hours.</b> US clients work in your evening and night, when home internet in the Philippines is often busiest. Your speed at 9 PM matters more than at 9 AM.</li>
+      </ol>
+
+      <h3 style="margin-top:10px">Record your result</h3>
+      <div class="speedgrid">
+        <label>Download (Mbps)<input id="dl" type="number" min="0" step="0.1" inputmode="decimal"></label>
+        <label>Upload (Mbps)<input id="ul" type="number" min="0" step="0.1" inputmode="decimal"></label>
+        <label>Ping / latency (ms)<input id="ping" type="number" min="0" step="1" inputmode="numeric"></label>
+      </div>
+      <ul class="check" id="netcheck"></ul>
+      <p class="note">Compared with K3's suggested minimum for VA work with video calls: <b>10 Mbps download, 5 Mbps upload, ping under 100 ms</b>. This is a K3 guide, not a rule. Some clients ask for more, so always check the job post.</p>
+    </div>
+
+    <h3 style="margin-top:28px">Have a backup plan</h3>
+    <div class="tips">
+      <div><b>Backup internet</b>Keep mobile data or a pocket Wi-Fi ready, from a different provider than your home internet if you can.</div>
+      <div><b>Power for brownouts</b>A UPS or power bank that runs your modem and router keeps you online for short outages.</div>
+      <div><b>Wired is steadier</b>If you can, plug your computer into the router with a cable. If not, sit close to the router.</div>
+      <div><b>Tell the client early</b>If your internet goes down during work, message the client from your phone right away with when you expect to be back.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-end">
+  <div class="container wrap center">
+    <h2>Want to turn these skills into a certificate?</h2>
+    <p class="lead">The K3 Data Entry &amp; Research VA specialty teaches fast, accurate data work, clean spreadsheets and research with sources, and includes this typing test in its graded assignment.</p>
+    <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="/#specialties">See the specialties</a><a class="btn btn-outline" href="/sample-lesson">Try a free sample lesson</a></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>&copy; 2026 K3 Professional Services, LLC. Minority women-owned.</span>
+      <span><a href="/">K3 Philippines</a><a href="https://www.k3professionalservices.com">K3 Professional Services (US)</a><a href="/privacy">Privacy Notice</a><a href="/terms">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const PASSAGES = [
+    "Hi Jordan, quick update on the customer list. I cleaned 1,240 records today and merged 38 duplicates that shared the same email address. Seventeen records are missing a phone number, so I flagged them in column K for your review. I also changed every date to the MM/DD/YYYY format you asked for. The file is saved in the shared folder as Customers_Clean_Dec15.xlsx. Let me know if you want me to start on the supplier list next, or if anything in this batch needs a second look. I'll be online until 2 AM Manila time, which is 11 AM in Denver.",
+    "Good morning, Dr. Patel's office. This is a reminder that your appointment is on Thursday, January 14 at 9:30 AM. Please arrive 10 minutes early and bring your photo ID and insurance card. If you need to reschedule, reply to this message or call (312) 555-0148 before 5 PM on Wednesday. New patients can complete their forms online before the visit to save time. We look forward to seeing you. Parking is free in the lot behind the building, and the entrance is on the north side, next to the pharmacy.",
+    "Here is the summary of this week's tasks. I answered 46 customer emails, with an average reply time of 2 hours and 10 minutes. Three refund requests are waiting for your approval: orders 10482, 10497 and 10511, totaling $184.50. I updated the FAQ page with the new shipping times and scheduled next week's newsletter for Tuesday at 8 AM Eastern. One customer asked about wholesale pricing, so I forwarded her email to you with her company name and phone number. Next week I plan to clean up the product tags and test the new checkout page.",
+    "Thank you for reaching out about the 3-bedroom home at 1420 Saguaro Lane. It is still available, and Lena has showing times open on Thursday from 2 PM to 5 PM and on Saturday from 10 AM to 1 PM. The home has 2,214 square feet, a pool, and a new roof installed in 2024. If you would like to tour it, please reply with the time that works best for you and the number of people who will attend. If you are working with a lender, Lena may ask for your pre-approval letter before the showing."
+  ];
+  const $ = id => document.getElementById(id);
+  const passageEl = $('passage'), input = $('typing');
+  let idx = Math.floor(Math.random() * PASSAGES.length);
+  let text = '', duration = 60, start = 0, timer = null, done = false;
+  let keys = 0, errors = 0;
+
+  function esc(c) { return c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '&' ? '&amp;' : c; }
+  function render() {
+    const typed = input.value;
+    let html = '';
+    for (let i = 0; i < text.length; i++) {
+      const c = esc(text[i]);
+      if (i < typed.length) html += '<span class="' + (typed[i] === text[i] ? 'ok' : 'bad') + '">' + c + '</span>';
+      else if (i === typed.length) html += '<span class="cur todo">' + c + '</span>';
+      else html += '<span class="todo">' + c + '</span>';
+    }
+    passageEl.innerHTML = html;
+  }
+  function correctChars() {
+    const t = input.value; let n = 0;
+    for (let i = 0; i < t.length && i < text.length; i++) if (t[i] === text[i]) n++;
+    return n;
+  }
+  function elapsed() { return start ? Math.min((Date.now() - start) / 1000, duration) : 0; }
+  function wpm() { const s = elapsed(); return s > 0 ? Math.round((correctChars() / 5) / (s / 60)) : 0; }
+  function acc() { return keys ? Math.max(0, Math.round(((keys - errors) / keys) * 1000) / 10) : 100; }
+  function fmt(s) { s = Math.ceil(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function tick() {
+    const left = duration - elapsed();
+    $('time').textContent = fmt(Math.max(0, left));
+    $('live-wpm').textContent = wpm();
+    $('live-acc').textContent = acc() + '%';
+    if (left <= 0) finish();
+  }
+  function reset(newText) {
+    clearInterval(timer); timer = null; start = 0; done = false; keys = 0; errors = 0;
+    if (newText) idx = (idx + 1) % PASSAGES.length;
+    text = PASSAGES[idx];
+    duration = +$('length').value;
+    input.value = ''; input.disabled = false;
+    $('time').textContent = fmt(duration); $('live-wpm').textContent = '0'; $('live-acc').textContent = '100%';
+    $('result').classList.remove('show');
+    render();
+  }
+  function finish() {
+    if (done) return; done = true;
+    clearInterval(timer); input.disabled = true;
+    const w = wpm(), a = acc();
+    const now = new Date();
+    $('r-wpm').textContent = w; $('r-acc').textContent = a + '%';
+    $('r-len').textContent = (duration / 60) + ' min';
+    $('when').textContent = 'Taken ' + now.toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' }) + ' · vaph.k3professionalservices.com/va-readiness';
+    const v = $('verdict');
+    if (w >= 35 && a >= 95) { v.className = 'verdict pass'; v.textContent = '✓ Meets the K3 Data Entry certificate standard (35+ WPM with 95%+ accuracy).'; }
+    else { v.className = 'verdict notyet'; v.textContent = 'Not at the K3 certificate standard yet (35+ WPM with 95%+ accuracy). ' + (a < 95 ? 'Slow down a little and focus on accuracy first.' : 'Your accuracy is good; daily practice will build your speed.'); }
+    try {
+      const best = JSON.parse(localStorage.getItem('k3_typing_best') || 'null');
+      if (!best || w > best.w || (w === best.w && a > best.a)) localStorage.setItem('k3_typing_best', JSON.stringify({ w, a, d: now.toISOString() }));
+      const b = JSON.parse(localStorage.getItem('k3_typing_best'));
+      $('best').textContent = 'Your best on this device: ' + b.w + ' WPM at ' + b.a + '% accuracy (' + new Date(b.d).toLocaleDateString('en-US', { dateStyle: 'medium' }) + ').';
+    } catch (e) {}
+    $('result').classList.add('show');
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  input.addEventListener('beforeinput', e => {
+    if (done) { e.preventDefault(); return; }
+    if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') { e.preventDefault(); return; }
+    if (e.inputType && e.inputType.startsWith('insert') && e.data != null) {
+      const pos = input.selectionStart;
+      for (let i = 0; i < e.data.length; i++) { keys++; if (e.data[i] !== text[pos + i]) errors++; }
+    } else if (e.inputType === 'insertLineBreak') { keys++; errors++; }
+  });
+  input.addEventListener('input', () => {
+    if (!start && input.value.length) { start = Date.now(); timer = setInterval(tick, 200); }
+    if (input.value.length > text.length) input.value = input.value.slice(0, text.length);
+    render(); tick();
+    if (input.value.length === text.length) finish();
+  });
+  input.addEventListener('paste', e => e.preventDefault());
+  input.addEventListener('drop', e => e.preventDefault());
+  $('restart').addEventListener('click', () => { reset(false); input.focus(); });
+  $('again').addEventListener('click', () => { reset(true); input.focus(); });
+  $('newtext').addEventListener('click', () => { reset(true); input.focus(); });
+  $('length').addEventListener('change', () => reset(false));
+
+  // Internet check
+  function netcheck() {
+    const dl = parseFloat($('dl').value), ul = parseFloat($('ul').value), ping = parseFloat($('ping').value);
+    const out = [];
+    if (!isNaN(dl)) out.push(dl >= 10 ? ['good', '✓ Download ' + dl + ' Mbps meets the K3 suggestion (10+).'] : ['low', '! Download ' + dl + ' Mbps is below the K3 suggestion of 10 Mbps. Video calls may freeze.']);
+    if (!isNaN(ul)) out.push(ul >= 5 ? ['good', '✓ Upload ' + ul + ' Mbps meets the K3 suggestion (5+).'] : ['low', '! Upload ' + ul + ' Mbps is below the K3 suggestion of 5 Mbps. Your video and screen share may be blurry.']);
+    if (!isNaN(ping)) out.push(ping < 100 ? ['good', '✓ Ping ' + ping + ' ms is under 100 ms.'] : ['low', '! Ping ' + ping + ' ms is high. Calls may lag; try a cable or sit closer to the router.']);
+    $('netcheck').innerHTML = out.map(([c, t]) => '<li class="' + c + '">' + t + '</li>').join('');
+  }
+  ['dl', 'ul', 'ping'].forEach(id => $(id).addEventListener('input', netcheck));
+
+  reset(false);
+}
+</script>
+</body>
+</html>
